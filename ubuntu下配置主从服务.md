@@ -12,4 +12,4 @@ slaveof <主机redist服务器 ip> <端口>
 masterauth <主机进入权限密码>
 ```
 
-* step.3 重启从机服务器
+* step.3 重启从机redis服务
