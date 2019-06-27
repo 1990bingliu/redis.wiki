@@ -19,7 +19,11 @@ $ netstat -nlt|grep 6379
 ```
 $ redis-cli
 ```
+5. 密码验证
 
+```
+$ redis-cli -h <ip> -p <port> -a <passwrod>
+```
 
 ### window下安装
 1. 下载redis发布包 Redis-x64-xxx.zip  [github链接](https://github.com/MSOpenTech/redis/releases。)
