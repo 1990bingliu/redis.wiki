@@ -1,0 +1,1 @@
+Sentinel(哨兵)是用于监控redis集群中Master状态的工具，是Redis 的高可用性解决方案
