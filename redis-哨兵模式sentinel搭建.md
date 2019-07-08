@@ -14,3 +14,12 @@ Sentinel节点建议不要部署在同一台物理机上
 这是出于领导者选举的考量，领导者选举需要Sentinel节点半数+1，部署奇数个可以满足条件之外节省一个节点。
 
 Sentinel节点本质上是一个特殊的Redis节点，通过info Sentinel可查询相关信息
+
+安装redis-sentinel后，配置好redis-sentinel.conf后，启动Sentinel节点的方法
+
+方法一
+`redis-sentinel redis-sentinel-26379.conf`
+
+方法二，
+`redis-server redis-sentinel-26379.conf --sentinel`
+
