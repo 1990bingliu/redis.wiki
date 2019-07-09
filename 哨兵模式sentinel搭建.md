@@ -42,5 +42,8 @@ sentinel failover-timeout mymaster 180000
 ```
 注意：若sentinel监控的主redis设置了密码，所有被监控的主从机的redis.conf中`requirepass` 都需要设置一样的密码， sentinel的配置中一定要设置`auth-pass`参数，否则sentinel进行failover时，会出现某些从机同步新的主机。
 
-3. 启动sentinel `$ redis-sentinel sentinel.config`
+3. 分别启动各sentinel `$ redis-sentinel sentinel.config`
 4. 检查sentinel 启动情况
+- 查看sentinel集群列表 `sentinel sentinels <master_name>`
+- 查看sentinel集群对监控中的主redis信息列表 `sentinel master <master_name>`
+- 查看sentinel集群对监控中的从redis信息列表 `sentinel slaves <master_name>`
