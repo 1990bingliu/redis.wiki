@@ -48,6 +48,20 @@ sentinel failover-timeout mymaster 180000
 - 查看sentinel集群对监控中的主redis信息列表 `sentinel master <master_name>`
 - 查看sentinel集群对监控中的从redis信息列表 `sentinel slaves <master_name>`
 
+```
+一次故障转移操作由以下步骤组成：
+
+- 发现主服务器已经进入客观下线状态。
+- 对我们的当前纪元进行自增（详情请参考 Raft leader election ）， 并尝试在这个纪元中当选。
+- 如果当选失败， 那么在设定的故障迁移超时时间的两倍之后， 重新尝试当选。 如果当选成功， 那么执行以下步骤。
+- 选出一个从服务器，并将它升级为主服务器。
+- 向被选中的从服务器发送 SLAVEOF NO ONE 命令，让它转变为主服务器。
+- 通过发布与订阅功能， 将更新后的配置传播给所有其他 Sentinel ， 其他 Sentinel 对它们自己的配置进行更新。
+- 向已下线主服务器的从服务器发送 SLAVEOF 命令， 让它们去复制新的主服务器。
+- 当所有从服务器都已经开始复制新的主服务器时， 领头 Sentinel 终止这次故障迁移操作。
+```
+
+
 ### 维护
 #### 增加一个sentinel实例
 增加新的Sentinel实例非常简单，修改好配置文件，启动即可，其他Sentinel会自动发现该实例并加入集群。如果要批量启动一批Sentinel节点，最好以30秒的间隔一个一个启动为好，这样能确保整个 Sentinel集群的大多数能够及时感知到新节点，满足当时可能发生的选举条件。
