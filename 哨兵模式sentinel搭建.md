@@ -46,7 +46,8 @@ sentinel failover-timeout mymaster 180000
 4. 检查sentinel 启动情况
 - 登录到sentinel `redis-cli -h 10.0.0.1 -p 26379`
 - 查看sentinel集群列表 `sentinel sentinels <master_name>`
-- 查看sentinel集群对监控中的主redis信息列表 `sentinel master <master_name>`
+- 查看sentinel集群对监控中的主redis信息列表 `sentinel masters`
+- 查看指定主redis的信息 `sentinel master <master_name>`
 - 查看sentinel集群对监控中的从redis信息列表 `sentinel slaves <master_name>`
 
 ```
