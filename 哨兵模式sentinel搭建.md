@@ -47,3 +47,14 @@ sentinel failover-timeout mymaster 180000
 - 查看sentinel集群列表 `sentinel sentinels <master_name>`
 - 查看sentinel集群对监控中的主redis信息列表 `sentinel master <master_name>`
 - 查看sentinel集群对监控中的从redis信息列表 `sentinel slaves <master_name>`
+
+### 维护
+#### 增加一个sentinel实例
+增加新的Sentinel实例非常简单，修改好配置文件，启动即可，其他Sentinel会自动发现该实例并加入集群。如果要批量启动一批Sentinel节点，最好以30秒的间隔一个一个启动为好，这样能确保整个 Sentinel集群的大多数能够及时感知到新节点，满足当时可能发生的选举条件。
+
+#### 移除一个sentinel实例
+移除一个Sentinel实例会相对麻烦一些，因为Sentinel不会忘记已经感知到的Sentinel实例，所以最好按照下列步骤来处理：
+
+停止将要移除的sentinel进程。
+给其余的sentinel进程发送SENTINEL RESET *命令来重置状态，忘记将要移除的sentinel，每个进程之间间隔30秒。
+确保所有sentinel对于当前存货的sentinel数量达成一致，可以通过SENTINEL MASTER <mastername>命令来观察，或者查看配置文件。
