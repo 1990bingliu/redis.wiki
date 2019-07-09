@@ -41,5 +41,6 @@ sentinel failover-timeout mymaster 180000
 
 ```
 注意：若sentinel监控的主redis设置了密码，sentinel的配置中一定要设置auth-pass参数
+
 3. 启动sentinel `$ redis-sentinel sentinel.config`
-4. 
+4. 检查sentinel 启动情况
