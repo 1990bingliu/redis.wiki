@@ -40,7 +40,7 @@ sentinel parallel-syncs mymaster 1
 sentinel failover-timeout mymaster 180000
 
 ```
-注意：若sentinel监控的主redis设置了密码，所有被监控的主从机的redis.conf中`requirepass` 都需要设置一样的密码， sentinel的配置中一定要设置`auth-pass`参数，否则无法同步
+注意：若sentinel监控的主redis设置了密码，所有被监控的主从机的redis.conf中`requirepass` 都需要设置一样的密码， sentinel的配置中一定要设置`auth-pass`参数，否则sentinel进行failover时，会出现某些从机无法访问
 
 3. 启动sentinel `$ redis-sentinel sentinel.config`
 4. 检查sentinel 启动情况
