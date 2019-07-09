@@ -34,9 +34,12 @@ bind 10.0.0.1
 logfile "/data/app/redis/logs/sentinel_26379.log"
 dir "/data/db/sentinel_26379"
 sentinel monitor mymaster 10.0.0.1 6379 2
+# sentinel auth-pass my_master redispass
 sentinel down-after-milliseconds mymaster 30000
 sentinel parallel-syncs mymaster 1
 sentinel failover-timeout mymaster 180000
 
 ```
-3. 启动sentinel 
+注意：若sentinel监控的主redis设置了密码，sentinel的配置中一定要设置auth-pass参数
+3. 启动sentinel `$ redis-sentinel sentinel.config`
+4. 
