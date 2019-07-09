@@ -23,3 +23,20 @@ Sentinel节点本质上是一个特殊的Redis节点，通过info Sentinel可查
 方法二，
 `redis-server redis-sentinel-26379.conf --sentinel`
 
+### 配置过程
+1. 安装redis-sentinel `$ sudo apt-get install redis-sentinel`
+2. 配置多个`sentinel.conf` (注意，同一服务器中搭建多个sentinel集群时，端口号需要不一至)
+
+```
+port 26379 
+daemonize no
+bind 10.0.0.1
+logfile "/data/app/redis/logs/sentinel_26379.log"
+dir "/data/db/sentinel_26379"
+sentinel monitor mymaster 10.0.0.1 6379 2
+sentinel down-after-milliseconds mymaster 30000
+sentinel parallel-syncs mymaster 1
+sentinel failover-timeout mymaster 180000
+
+```
+3. 启动sentinel 
