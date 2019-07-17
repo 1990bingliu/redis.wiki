@@ -77,3 +77,30 @@ del-node
     <host>:<port>   从该节点获取集群信息。
     node_id         需要删除的节点id。
 ``
+
+## rebalance平衡集群节点slot数量
+rebalance命令可以根据用户传入的参数平衡集群节点的slot数量，rebalance功能非常强大，可以传入的参数很多，以下是rebalance的参数列表和命令示例。
+
+```
+rebalance   host:port
+            --weight <arg>   
+            --auto-weights
+            --threshold <arg>
+            --use-empty-masters
+            --timeout <arg>
+            --simulate
+            --pipeline <arg>
+```
+
+```
+host:port：这个是必传参数，用来从一个节点获取整个集群信息，相当于获取集群信息的入口。
+--weight <arg>：节点的权重，格式为node_id=weight，如果需要为多个节点分配权重的话，需要添加多个--weight <arg>参数，即--weight b31e3a2e=5 --weight 60b8e3a1=5，node_id可为节点名称的前缀，只要保证前缀位数能唯一区分该节点即可。没有传递–weight的节点的权重默认为1。
+--auto-weights：这个参数在rebalance流程中并未用到。
+--threshold <arg>：只有节点需要迁移的slot阈值超过threshold，才会执行rebalance操作。具体计算方法可以参考下面的rebalance命令流程的第四步。
+--use-empty-masters：rebalance是否考虑没有节点的master，默认没有分配slot节点的master是不参与rebalance的，设置--use-empty-masters可以让没有分配slot的节点参与rebalance。
+--timeout <arg>：设置migrate命令的超时时间。
+--simulate：设置该参数，可以模拟rebalance操作，提示用户会迁移哪些slots，而不会真正执行迁移操作。
+--pipeline <arg>：与reshar的pipeline参数一样，定义cluster getkeysinslot命令一次取出的key数量，不传的话使用默认值为10。
+```
+
+如：`redis-trib.rb rebalance --threshold 1 --weight b31e3a2e=5 --weight 60b8e3a1=5 --use-empty-masters  --simulate 192.168.10.199:6379`
