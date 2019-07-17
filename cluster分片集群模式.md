@@ -47,7 +47,7 @@ root     15400  0.0  0.0  41876  3644 ?        Ssl  12:02   0:07 redis-server *:
 root     15407  0.0  0.0  41876  3692 ?        Ssl  12:02   0:07 redis-server *:8003 [cluster]
 ```
 ## step.4 使用自带的redis-trib.rb工具集创建cluster
-`redis-trib.rb` 是redis官方推出的管理redis集群的工具，集成在redis的源码src目录下，是基于redis提供的集群命令封装成简单、便捷、实用的操作工具。redis-trib.rb是redis作者用ruby完成的。
+`redis-trib.rb` 是redis官方推出的管理redis集群的工具，集成在redis的源码src目录下，是基于redis提供的集群命令封装成简单、便捷、实用的操作工具,用于给各节点发指令创建集群、检查集群状态或给集群重新分片等。redis-trib.rb是redis作者用ruby完成的。
 
 使用apt-get 安装的，可以在`/usr/share/doc/redis-tool/`目录下找到，可以该工作集拷贝到`/data/redis-cluster/`下
 
@@ -89,6 +89,8 @@ S: 3349f8e30c1267c99e4e64377060fb84605b4a3c 10.0.2.8:8003
    replicates e851101f2f61d5fec8550cecc7e5708683727d7f
 Can I set the above configuration? (type 'yes' to accept): 
 ```
+这里用的命令是create，因为我们需要创建一个新的集群。选项”–replicas 1”表示每个主节点需要一个从节点。其他参数就是需要加入这个集群的Redis实例的地址。
+
 输入yes后
 ```
 >>> Nodes configuration updated
@@ -119,3 +121,6 @@ M: e851101f2f61d5fec8550cecc7e5708683727d7f 10.0.2.8:7003
 >>> Check slots coverage...
 [OK] All 16384 slots covered.
 ```
+我们创建的集群有3个主节点和3个从节点。
+
+集群会被配置并彼此连接好，意思是各节点实例被引导彼此通话并最终形成集群。16384个哈希槽都被主节点正常服务着。
