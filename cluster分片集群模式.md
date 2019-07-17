@@ -58,10 +58,10 @@ sudo apt-get install ruby
 
 # 拷贝redis-trib.rb
 sudo cp /usr/share/doc/redis-tools/examples/redis-trib.rb /data/redis-cluster/
-
-``
+```
 
 ## step.5 运行`redis-trib.rb` 开始配置cluster
+
 ```
 sudo ./redis-trib.rb create --replicas 1 10.0.2.8:7001 10.0.2.8:7002 10.0.2.8:7003 10.0.2.8:8001 10.0.2.8:8002 10.0.2.8:8003
 >>> Creating cluster
@@ -134,3 +134,7 @@ $ redis-cli -c -p 7001
 ```
 
 ### 高可用测试kill掉7001
+```
+sudo kill <7001pid>
+# 8001迅速补上
+```
