@@ -76,7 +76,7 @@ add-node  <new_host>:<new_port> <existing_host>:<existing_port>
 del-node
     <host>:<port>   从该节点获取集群信息。
     node_id         需要删除的节点id。
-``
+```
 
 ## rebalance平衡集群节点slot数量
 rebalance命令可以根据用户传入的参数平衡集群节点的slot数量，rebalance功能非常强大，可以传入的参数很多，以下是rebalance的参数列表和命令示例。
