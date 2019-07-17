@@ -62,3 +62,10 @@ reshard         host:port        必须的，可以集群中任意节点
 ```
 如：`redis-trib.rb reshard --from all --to 80b661ecca260c89e3d8ea9b98f77edaeef43dcd --slots 11 192.168.10.199:6379`
 
+## add-node 增加新节点
+可以增加master，也可增加master的slave
+```
+add-node  <new_host>:<new_port> <existing_host>:<existing_port>
+          --slave
+          --master-id <arg>
+```
