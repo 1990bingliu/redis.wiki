@@ -104,3 +104,9 @@ host:port：这个是必传参数，用来从一个节点获取整个集群信�
 ```
 
 如：`redis-trib.rb rebalance --threshold 1 --weight b31e3a2e=5 --weight 60b8e3a1=5 --use-empty-masters  --simulate 192.168.10.199:6379`
+
+
+## set-timeout设置集群节点间心跳连接的超时时间
+set-timeout用来设置集群节点间心跳连接的超时时间，单位是毫秒，不得小于100毫秒，因为100毫秒对于心跳时间来说太短了。该命令修改是节点配置参数cluster-node-timeout，默认是15000毫秒。通过该命令，可以给每个节点设置超时时间，设置的方式使用config set命令动态设置，然后执行config rewrite命令将配置持久化保存到硬盘。以下是示例：
+
+`redis-trib.rb  set-timeout 192.168.10.199:6379 30000`
