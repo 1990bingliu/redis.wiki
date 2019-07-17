@@ -69,3 +69,11 @@ add-node  <new_host>:<new_port> <existing_host>:<existing_port>
           --slave
           --master-id <arg>
 ```
+
+## del-node从集群中删除节点
+只能删除没有被分配slots的master， 如有，则应新迁移后，再删除
+```
+del-node
+    <host>:<port>   从该节点获取集群信息。
+    node_id         需要删除的节点id。
+``
