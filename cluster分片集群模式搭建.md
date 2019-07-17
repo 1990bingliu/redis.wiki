@@ -131,6 +131,9 @@ M: e851101f2f61d5fec8550cecc7e5708683727d7f 10.0.2.8:7003
 $ redis-cli -c -p 7001
 # 这里要加上 -c这个参数，如果不加，当key所在的slots槽在别的redis节点时，会返回`MOVED <slots No.> <ip> <port>`。
 # 加上-c后，会自动切换去别相关的连接
+
+# 查看redis集群各节点
+redis> cluster nodes
 ```
 
 ### 高可用测试kill掉7001
