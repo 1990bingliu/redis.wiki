@@ -51,5 +51,14 @@ $redis-trb.rb info <host>:<port>
 ```
 
 ## redshard在线迁移slot
-
+```
+reshard         host:port        必须的，可以集群中任意节点
+                --from <arg>     从哪些节点中迁移solt， 可以使用--form all
+                --to <arg>       目标节点node id（不是ip哦），只能写一个
+                --slots <arg>    迁移的slots
+                --yes            加了这个参数，会提示输入yes再继续执行 
+                --timeout <arg>  migrate命令超时时间
+                --pipeline <arg> cluster getkeysinslot命令一次取出的key数量，不传的话使用默认值为10
+```
+如：`redis-trib.rb reshard --from all --to 80b661ecca260c89e3d8ea9b98f77edaeef43dcd --slots 11 192.168.10.199:6379`
 
