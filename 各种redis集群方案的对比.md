@@ -25,7 +25,8 @@ Twemproxy（又称为nutcracker）是一个轻量级的Redis和Memcached代理�
 
 antirez（Redis作者）写过一篇对twemproxy的介绍，他认为twemproxy是目前Redis 分片管理的最好方案，虽然antirez的Redis cluster正在实现并且对其给予厚望，但从现有的cluster实现上还是认为cluster除了增加Redis复杂度，对于集群的管理没有twemproxy来的轻量和有效。
 
-Twemproxy作为代理分发请求到节点,中间多了层通信.
+Twemproxy作为代理分发请求到节点,中间多了层通信。Twemproxy本身也是单点，**需要用Keepalived做高可用方案。**
+
 从理论上来说.redis cluster性能高效.
 当然实现更为复杂的多,还需要实践检验.
 
